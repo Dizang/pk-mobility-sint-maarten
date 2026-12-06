@@ -10,6 +10,28 @@
   }
   root.classList.add('fx-ready');
 
+  /* ---- Pause-motion control (WCAG 2.2.2 mechanism for the always-on ambient layer) ---- */
+  const toggles = Array.from(document.querySelectorAll('[data-motion-toggle]'));
+  const pausedStored = (() => { try { return window.localStorage.getItem('pk-motion') === 'paused'; } catch (e) { return false; } })();
+  if (pausedStored) root.classList.add('fx-paused');
+  function syncToggles() {
+    const paused = root.classList.contains('fx-paused');
+    toggles.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(!paused));
+      const label = btn.querySelector('.motion-toggle-label');
+      if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
+      const icon = btn.querySelector('.motion-toggle-icon');
+      if (icon) icon.textContent = paused ? '▶' : '⏸';
+    });
+  }
+  toggles.forEach((btn) => btn.addEventListener('click', () => {
+    const paused = root.classList.toggle('fx-paused');
+    try { window.localStorage.setItem('pk-motion', paused ? 'paused' : 'on'); } catch (e) { /* private mode */ }
+    syncToggles();
+    if (!paused) startAmbient();
+  }));
+  syncToggles();
+
   /* ---- One-shot section reveals (never on the hero; once only, no replay).
      Checked directly on load and scroll (cheap: a dozen elements) so a reveal never
      depends on rAF or IntersectionObserver delivery timing in throttled tabs. ---- */
@@ -38,8 +60,7 @@
   }, 250);
   revealInViewport();
 
-  /* ---- Hero burst canvas: one short burst at load, then the field is redrawn only while the
-     reader scrolls (rotation follows scroll position) and stays still at rest, per WCAG 2.2.2. ---- */
+  /* ---- Hero burst canvas: one short burst at load, then a gentle always-on ambient field ---- */
   const field = document.querySelector('[data-fx-motion="hero-burst"][data-fx-enter="native-burst"]');
   const canvas = field?.querySelector('.burst-canvas');
   const context = canvas?.getContext('2d', { alpha: true });
@@ -100,19 +121,27 @@
 
   window.requestAnimationFrame(draw);
 
-  /* Redraw the field from scroll position only — no clock loop; still when the reader is still. */
-  let scrollRaf = 0;
-  function drawFromScroll() {
-    scrollRaf = 0;
-    const doc = document.documentElement;
-    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const p = Math.min(1, Math.max(0, window.scrollY / max));
-    context.clearRect(0, 0, cssSize, cssSize);
-    drawRays(p * 2.6, 0.16 + 0.07 * Math.sin(p * 6.28318), 0.2, 0.82);
+  /* Gentle always-on ambient field (no scroll needed), paused by the Pause-motion control,
+     by the visibility of the tab, and automatically under prefers-reduced-motion (never reached). */
+  function motionPaused() {
+    return root.classList.contains('fx-paused') || document.hidden;
   }
-  window.addEventListener('scroll', () => {
-    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(drawFromScroll);
-  }, { passive: true });
+  let ambientRunning = false;
+  function ambient(now) {
+    ambientRunning = false;
+    if (motionPaused()) return;
+    context.clearRect(0, 0, cssSize, cssSize);
+    const spin = ((now - startedAt) / 1000) * 0.12;
+    const breathe = 0.16 + Math.sin(((now - startedAt) / 1000) * 0.9) * 0.05;
+    drawRays(spin, breathe, 0.2, 0.82);
+    ambientRunning = true;
+    window.requestAnimationFrame(ambient);
+  }
+  function startAmbient() {
+    if (!ambientRunning) window.requestAnimationFrame(ambient);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) startAmbient(); });
+  startAmbient();
 
   /* ---- Subtle hero-art tilt on fine pointers (springs back on leave) ---- */
   const finePointer = window.matchMedia?.('(pointer: fine)')?.matches;
