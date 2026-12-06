@@ -195,6 +195,75 @@ h1, h2, h3, p { margin-top: 0; }
   .hero h1 { font-size: 3rem; }
   .hero-art { width: min(86vw, 20rem); }
 }
+/* ---- Motion layer (JS-gated; content stays visible without JS, on init failure, and under reduced motion) ---- */
+html:not(.js) .scroll-progress { display: none; }
+.scroll-progress { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; }
+.scroll-progress::before { width: 100%; height: 100%; content: ""; display: block; background: var(--coral); transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  html.js .scroll-progress::before { animation: pk-progress-grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes pk-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+html.fx-failed [data-fx-reveal], html:not(.js) [data-fx-reveal] { opacity: 1; transform: none; }
+/* Transform-only reveals: copy is never hidden (opacity stays 1); elements glide up into place. */
+html.fx-ready:not(.fx-static) [data-fx-reveal] {
+  transform: translateY(26px) scale(.985);
+  transition: transform .55s var(--ease-out);
+  transition-delay: calc(var(--fx-i, 0) * 60ms);
+}
+html.fx-ready:not(.fx-static) [data-fx-reveal].fx-in { transform: none; }
+
+/* All ambient motion is scroll-driven (scroll()/view() timelines): it moves only while the reader
+   scrolls and is still at rest, per WCAG 2.2.2 — nothing keeps animating on a clock. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .burst-orbit-one { animation: pk-orbit-spin linear both; animation-timeline: scroll(root); }
+    html.js .burst-orbit-two { animation: pk-orbit-spin-reverse linear both; animation-timeline: scroll(root); }
+    html.js .burst-core { animation: pk-core-float linear both; animation-timeline: view(); }
+    html.js .status-stamp { animation: pk-stamp-sway linear both; animation-timeline: view(); }
+    html.js .status-dot { animation: pk-status-glow linear both; animation-timeline: view(); }
+    html.js .scooter-art { animation: pk-scooter-drift linear both; animation-timeline: view(); }
+    html.js .pk-route { animation: pk-route-dash linear both; animation-timeline: scroll(root); }
+    html.js .decor-arcs { animation: pk-arcs-turn linear both; animation-timeline: scroll(root); }
+    html.js .decor-scooter { animation: pk-scooter-roll linear both; animation-timeline: view(); }
+    html.js .section-index { animation: pk-index-slide linear both; animation-timeline: view(); }
+    html.js .planning-item { animation: pk-item-sweep linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+    html.js .faq-item { animation: pk-item-sweep linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  }
+}
+@keyframes pk-orbit-spin { from { transform: rotate(-24deg) scaleX(.78); } to { transform: rotate(336deg) scaleX(.78); } }
+@keyframes pk-orbit-spin-reverse { from { transform: rotate(38deg) scaleY(.69); } to { transform: rotate(-322deg) scaleY(.69); } }
+@keyframes pk-core-float { from { translate: 0 -1.5%; } to { translate: 0 1.5%; } }
+@keyframes pk-stamp-sway { from { rotate: 4deg; } to { rotate: 12deg; } }
+@keyframes pk-status-glow { 0%, 100% { box-shadow: 0 0 0 3px var(--coral-glow); } 50% { box-shadow: 0 0 0 6px var(--coral-glow); } }
+@keyframes pk-scooter-drift { from { translate: 0 2%; } to { translate: 0 -2%; } }
+@keyframes pk-route-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -480; } }
+@keyframes pk-arcs-turn { from { transform: rotate(-14deg); } to { transform: rotate(26deg); } }
+@keyframes pk-scooter-roll { from { translate: -6% 0; } to { translate: 4% 0; } }
+@keyframes pk-index-slide { from { transform: translateX(-14px); } to { transform: none; } }
+@keyframes pk-item-sweep { from { transform: translateX(18px); } to { transform: none; } }
+
+@supports (animation-timeline: view()) {
+  html.fx-ready:not(.fx-static) .hero-art { animation: pk-hero-exit linear both; animation-timeline: view(); animation-range: exit 0% exit 92%; }
+}
+@keyframes pk-hero-exit { to { transform: translateY(7%) scale(.96); opacity: .5; } }
+
+/* ---- Decorative scooter line-art and section backgrounds (inline SVG, no external assets) ---- */
+.hero, .planning-section, .status-section, .intro-band, .faq-section { position: relative; overflow: clip; }
+.hero > .hero-copy, .hero > .hero-art, .planning-section > .section-heading, .planning-section > .planning-list, .status-section > .section-wrap, .intro-band > .section-wrap { position: relative; z-index: 1; }
+.bg-decor { position: absolute; z-index: 0; pointer-events: none; }
+.decor-route { right: 0; bottom: -.5rem; width: 100%; height: clamp(5rem, 12vw, 10rem); color: var(--sand); opacity: .4; }
+.decor-arcs { top: -7rem; right: -7rem; width: clamp(16rem, 30vw, 26rem); color: var(--sea); opacity: .1; }
+.decor-scooter { bottom: -1.5rem; left: -2rem; width: clamp(11rem, 22vw, 17rem); color: var(--white); opacity: .1; }
+.scooter-art { width: 8.5rem; max-width: 60%; height: auto; margin: 0 0 .4rem; color: var(--sand); }
+
+/* Hover micro-interactions (user-triggered, so short time-based motion is fine here) */
+@media (prefers-reduced-motion: no-preference) {
+  .planning-item, .faq-item { transition: box-shadow .25s var(--ease-out), translate .25s var(--ease-out); }
+  .planning-item:hover, .faq-item:hover { box-shadow: 0 12px 26px rgba(18, 57, 67, .14); translate: 0 -3px; }
+  .topbar nav a, .topbar a.wordmark { transition: color .2s var(--ease-out), opacity .2s var(--ease-out); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
