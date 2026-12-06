@@ -1,36 +1,66 @@
-/* P&K Mobility site motion: hero canvas burst, ambient canvas drift, section reveals, hero tilt.
-   Content stays visible without JS, on init failure (html.fx-failed), and under prefers-reduced-motion. */
+/* P&K Mobility site motion: hero burst, always-on ambient field, section reveals, hero tilt.
+   Content stays visible without JS, on init failure (html.fx-failed), and for reduced-motion
+   visitors unless they explicitly opt in with the Background-motion control. */
 (() => {
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    root.classList.remove('js');
-    root.classList.add('fx-static', 'fx-ready');
-    return;
-  }
+  const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   root.classList.add('fx-ready');
 
-  /* ---- Pause-motion control (WCAG 2.2.2 mechanism for the always-on ambient layer) ---- */
+  const store = {
+    get() { try { return window.localStorage.getItem('pk-motion'); } catch (e) { return null; } },
+    set(value) { try { window.localStorage.setItem('pk-motion', value); } catch (e) { /* private mode */ } }
+  };
+
+  /* Motion state. Reduced-motion visitors default to OFF but keep the control as an opt-in;
+     everyone else defaults to ON unless they paused it. */
+  function reducedNow() { return !!(reduceQuery && reduceQuery.matches); }
+  function desiredPaused() {
+    const stored = store.get();
+    if (stored === 'on') return false;
+    if (stored === 'paused') return true;
+    return reducedNow();
+  }
+  function applyState() {
+    const paused = desiredPaused();
+    root.classList.toggle('fx-paused', paused);
+    /* fx-static = no motion at all (instant reveals, no offsets). Only for reduced-motion
+       visitors who have not opted in. */
+    root.classList.toggle('fx-static', paused && reducedNow());
+    root.classList.toggle('fx-motion-on', !paused && reducedNow());
+    return paused;
+  }
+
   const toggles = Array.from(document.querySelectorAll('[data-motion-toggle]'));
-  const pausedStored = (() => { try { return window.localStorage.getItem('pk-motion') === 'paused'; } catch (e) { return false; } })();
-  if (pausedStored) root.classList.add('fx-paused');
   function syncToggles() {
-    const paused = root.classList.contains('fx-paused');
+    const on = !root.classList.contains('fx-paused');
     toggles.forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(!paused));
-      const label = btn.querySelector('.motion-toggle-label');
-      if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.title = on ? 'Pause background motion' : 'Play background motion';
       const icon = btn.querySelector('.motion-toggle-icon');
-      if (icon) icon.textContent = paused ? '▶' : '⏸';
+      if (icon) icon.textContent = on ? '⏸' : '▶';
+      const label = btn.querySelector('.motion-toggle-label');
+      if (label) label.textContent = on ? 'Pause' : 'Play';
     });
   }
   toggles.forEach((btn) => btn.addEventListener('click', () => {
-    const paused = root.classList.toggle('fx-paused');
-    try { window.localStorage.setItem('pk-motion', paused ? 'paused' : 'on'); } catch (e) { /* private mode */ }
+    const nowPaused = !root.classList.contains('fx-paused');
+    store.set(nowPaused ? 'paused' : 'on');
+    applyState();
     syncToggles();
-    if (!paused) startAmbient();
+    if (!nowPaused) { startBurst(); startAmbient(); }
   }));
+  const startPaused = applyState();
   syncToggles();
+  /* Timed/ambient CSS animations only run once this script is alive and the control is wired:
+     if the bundle is blocked or throws, the page stays static instead of animating un-pausably. */
+  root.classList.add('fx-live');
+
+  /* Follow a mid-session OS preference change while the visitor has not chosen yet. */
+  if (reduceQuery && reduceQuery.addEventListener) {
+    reduceQuery.addEventListener('change', () => {
+      if (store.get() === null) { applyState(); syncToggles(); }
+    });
+  }
 
   /* ---- One-shot section reveals (never on the hero; once only, no replay).
      Checked directly on load and scroll (cheap: a dozen elements) so a reveal never
@@ -66,29 +96,47 @@
   const context = canvas?.getContext('2d', { alpha: true });
   if (!canvas || !context) return;
 
-  const rect = canvas.getBoundingClientRect();
-  const cssSize = Math.min(rect.width, rect.height);
-  if (!cssSize) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(cssSize * dpr);
-  canvas.height = Math.round(cssSize * dpr);
-  context.scale(dpr, dpr);
-
   const palette = getComputedStyle(document.documentElement);
   const colors = [
     palette.getPropertyValue('--sand').trim(),
     palette.getPropertyValue('--coral').trim(),
     palette.getPropertyValue('--mist').trim()
   ];
-  const center = cssSize / 2;
-  const rays = Array.from({ length: 20 }, (_, index) => ({
-    angle: (Math.PI * 2 * index) / 20 + (index % 2 ? 0.035 : -0.035),
-    length: cssSize * (index % 4 === 0 ? 0.27 : 0.2),
-    width: index % 4 === 0 ? 2.2 : 1.25,
-    color: colors[index % colors.length]
-  }));
-  const duration = 760;
   const startedAt = performance.now();
+  const duration = 760;
+  let cssSize = 0;
+  let center = 0;
+  let rays = [];
+
+  /* Size the backing store from the CSS box and the real DPR so a rotation or viewport change
+     never leaves a stretched bitmap behind. */
+  function setupCanvas() {
+    const box = canvas.getBoundingClientRect();
+    const size = Math.min(box.width, box.height);
+    if (!size) return false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cssSize = size;
+    center = size / 2;
+    rays = Array.from({ length: 20 }, (_, index) => ({
+      angle: (Math.PI * 2 * index) / 20 + (index % 2 ? 0.035 : -0.035),
+      length: size * (index % 4 === 0 ? 0.27 : 0.2),
+      width: index % 4 === 0 ? 2.2 : 1.25,
+      color: colors[index % colors.length]
+    }));
+    return true;
+  }
+  if (!setupCanvas()) return;
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (setupCanvas() && !root.classList.contains('fx-paused')) startAmbient();
+    }, 180);
+  }, { passive: true });
 
   function drawRays(spin, alphaScale, innerBase, lengthScale) {
     for (const ray of rays) {
@@ -110,38 +158,49 @@
   }
 
   function draw(now) {
+    if (root.classList.contains('fx-paused')) return;
     const progress = Math.min(1, (now - startedAt) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
     const fade = Math.sin(Math.PI * progress) * (1 - progress * 0.25);
     context.clearRect(0, 0, cssSize, cssSize);
     drawRays(progress * 0.35, fade * 0.9, 0.12 + eased * 0.08, eased);
     if (progress < 1) window.requestAnimationFrame(draw);
-    else context.clearRect(0, 0, cssSize, cssSize);
+    else { context.clearRect(0, 0, cssSize, cssSize); startAmbient(); }
   }
 
-  window.requestAnimationFrame(draw);
+  let burstStarted = false;
+  function startBurst() {
+    if (burstStarted) return;
+    burstStarted = true;
+    window.requestAnimationFrame(draw);
+  }
 
-  /* Gentle always-on ambient field (no scroll needed), paused by the Pause-motion control,
-     by the visibility of the tab, and automatically under prefers-reduced-motion (never reached). */
+  /* Gentle always-on ambient field (no scroll needed). Paused by the Background-motion control
+     and while the tab is hidden; never started for reduced-motion visitors who did not opt in. */
   function motionPaused() {
     return root.classList.contains('fx-paused') || document.hidden;
   }
   let ambientRunning = false;
+  let lastDraw = 0;
   function ambient(now) {
     ambientRunning = false;
-    if (motionPaused()) return;
+    if (motionPaused() || !cssSize) return;
+    /* ~30 fps is plenty for a background field and halves the mobile battery cost. */
+    if (now - lastDraw < 32) { ambientRunning = true; window.requestAnimationFrame(ambient); return; }
+    lastDraw = now;
     context.clearRect(0, 0, cssSize, cssSize);
-    const spin = ((now - startedAt) / 1000) * 0.12;
-    const breathe = 0.16 + Math.sin(((now - startedAt) / 1000) * 0.9) * 0.05;
-    drawRays(spin, breathe, 0.2, 0.82);
+    const seconds = (now - startedAt) / 1000;
+    const breathe = 0.16 + Math.sin(seconds * 0.9) * 0.05;
+    drawRays(seconds * 0.12, breathe, 0.2, 0.82);
     ambientRunning = true;
     window.requestAnimationFrame(ambient);
   }
   function startAmbient() {
-    if (!ambientRunning) window.requestAnimationFrame(ambient);
+    if (ambientRunning || motionPaused() || !cssSize) return;
+    window.requestAnimationFrame(ambient);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) startAmbient(); });
-  startAmbient();
+  if (!startPaused) startBurst();
 
   /* ---- Subtle hero-art tilt on fine pointers (springs back on leave) ---- */
   const finePointer = window.matchMedia?.('(pointer: fine)')?.matches;

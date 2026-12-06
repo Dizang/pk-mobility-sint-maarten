@@ -81,6 +81,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outlin
 .primary-nav a::after { position: absolute; right: 0; bottom: .45rem; left: 0; height: 1px; content: ""; background: var(--sea); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
 .primary-nav a:hover::after, .primary-nav a:focus-visible::after { transform: scaleX(1); }
 .status-pill { min-height: 2rem; display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem; color: var(--sea-dark); background: var(--mist); border: 1px solid var(--ink-outline); border-radius: var(--radius-pill); font-size: .72rem; font-weight: 760; letter-spacing: .065em; text-transform: uppercase; white-space: nowrap; }
+.topbar-status { display: inline-flex; align-items: center; gap: .6rem; flex: 0 0 auto; }
 .status-dot { width: .48rem; height: .48rem; flex: 0 0 auto; display: inline-block; border-radius: var(--radius-circle); background: var(--coral); box-shadow: 0 0 0 3px var(--coral-glow); }
 
 .hero { min-height: min(47rem, calc(100svh - 5.5rem)); padding-block: clamp(3.5rem, 8vw, 7rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr); align-items: center; gap: clamp(2.5rem, 8vw, 7rem); }
@@ -104,7 +105,7 @@ h1, h2, h3, p { margin-top: 0; }
 .burst-orbit-two { inset: 29% 14%; border-color: var(--sand-line-40); transform: rotate(38deg) scaleY(.69); }
 .burst-core { position: relative; z-index: 3; width: 31%; aspect-ratio: 1; display: grid; place-content: center; color: var(--ink); background: var(--foam); border-radius: var(--radius-circle); box-shadow: 0 14px 36px var(--ink-shadow-22); text-align: center; }
 .burst-core span { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -.08em; line-height: 1; }
-.burst-core small { margin-top: .2rem; font-size: clamp(.52rem, 1.2vw, .7rem); font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.burst-core small { margin-top: .2rem; font-size: clamp(.48rem, 1.1vw, .7rem); font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .burst-canvas { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .orbit-caption { position: absolute; z-index: 2; left: 50%; color: var(--white-copy-88); font-size: clamp(.49rem, 1vw, .64rem); font-weight: 800; letter-spacing: .21em; white-space: nowrap; transform: translateX(-50%); }
 .orbit-caption-top { top: 14%; }
@@ -165,16 +166,20 @@ h1, h2, h3, p { margin-top: 0; }
   .status-stamp { display: none; }
 }
 @media (max-width: 680px) {
-  .topbar { width: min(100% - 2rem, 40rem); min-height: auto; padding-block: .9rem; display: grid; grid-template-columns: 1fr auto; row-gap: .55rem; }
+  .topbar { width: min(100% - 2rem, 40rem); min-height: auto; padding-block: .8rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: .5rem; column-gap: .75rem; }
   .wordmark-initials { font-size: 1.35rem; }
-  .primary-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: clamp(.85rem, 5vw, 1.5rem); }
+  .topbar-status { grid-area: 1 / 2; justify-self: end; gap: .4rem; }
+  .primary-nav { grid-area: 2 / 1 / 3 / -1; justify-content: flex-start; gap: clamp(.6rem, 4vw, 1.25rem); }
   .primary-nav a { font-size: .78rem; }
   .primary-nav a::after { bottom: .15rem; }
-  .status-pill { justify-self: end; padding-inline: .65rem; font-size: .66rem; }
+  .status-pill { padding-inline: .6rem; font-size: .64rem; }
   .section-wrap { width: min(100% - 2rem, 40rem); }
-  .hero { min-height: 0; padding-block: 3.5rem 4rem; grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero h1 { max-width: 11ch; font-size: clamp(3.1rem, 14vw, 5rem); }
-  .hero-art { width: min(80vw, 23rem); }
+  .hero { min-height: 0; padding-block: 1.5rem 3.5rem; grid-template-columns: 1fr; gap: 1.75rem; }
+  /* Mobile hero rework: the animated emblem comes first so motion is visible in the first viewport. */
+  .hero-art { order: -1; width: min(64vw, 18rem); justify-self: start; padding: 0; }
+  .burst-core { width: 38%; }
+  .art-caption { font-size: .68rem; margin-top: .4rem; }
+  .hero h1 { max-width: 12ch; margin-block: 1rem 1.1rem; font-size: clamp(2.7rem, 12vw, 4rem); }
   .intro-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .intro-content h2, .section-heading h2, .faq-heading h2 { font-size: clamp(2.5rem, 11vw, 3.6rem); }
   .intro-aside { grid-column: auto; max-width: 18rem; margin-left: 2.7rem; }
@@ -190,10 +195,11 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (max-width: 360px) {
   .topbar, .section-wrap { width: calc(100% - 1.5rem); }
-  .primary-nav { gap: .7rem; }
+  .primary-nav { gap: .6rem; }
   .primary-nav a { font-size: .72rem; }
-  .hero h1 { font-size: 3rem; }
-  .hero-art { width: min(86vw, 20rem); }
+  .hero { gap: 1.25rem; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-art { width: min(58vw, 14rem); }
 }
 /* ---- Motion layer (JS-gated; content stays visible without JS, on init failure, and under reduced motion) ---- */
 html:not(.js) .scroll-progress { display: none; }
@@ -205,43 +211,39 @@ html:not(.js) .scroll-progress { display: none; }
 @keyframes pk-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 html.fx-failed [data-fx-reveal], html:not(.js) [data-fx-reveal] { opacity: 1; transform: none; }
-/* Transform-only reveals: copy is never hidden (opacity stays 1); elements glide up into place. */
-html.fx-ready:not(.fx-static) [data-fx-reveal] {
+/* Transform-only reveals: copy is never hidden (opacity stays 1); elements glide up into place.
+   Keyed on .js (set in <head>) rather than .fx-ready so the resting offset exists at first paint
+   instead of being applied late (no layout jump on slow connections). */
+html.js:not(.fx-static) [data-fx-reveal] {
   transform: translateY(26px) scale(.985);
   transition: transform .55s var(--ease-out);
   transition-delay: calc(var(--fx-i, 0) * 60ms);
 }
-html.fx-ready:not(.fx-static) [data-fx-reveal].fx-in { transform: none; }
+html.js:not(.fx-static) [data-fx-reveal].fx-in { transform: none; }
+@media (prefers-reduced-motion: reduce) { html.js:not(.fx-static) [data-fx-reveal] { transition: none; } }
 
-/* All ambient motion is scroll-driven (scroll()/view() timelines): it moves only while the reader
-   scrolls and is still at rest, per WCAG 2.2.2 — nothing keeps animating on a clock. */
+/* Always-on ambient layer. One animation source per element: these are timed loops, NOT scroll
+   timelines — do not re-declare `animation` on the same selectors (the shorthand resets
+   animation-timeline). WCAG 2.2.2 is met by the Background-motion toggle: pausing adds html.fx-paused,
+   which stops every animation; the control is also the opt-in path for reduced-motion users. */
+html.fx-live:not(.fx-paused) .burst-orbit-one { animation: pk-orbit-spin 46s linear infinite; }
+html.fx-live:not(.fx-paused) .burst-orbit-two { animation: pk-orbit-spin-reverse 64s linear infinite; }
+html.fx-live:not(.fx-paused) .burst-core { animation: pk-core-float 7s var(--ease-standard) infinite alternate; }
+html.fx-live:not(.fx-paused) .status-dot { animation: pk-status-glow 2.6s var(--ease-standard) infinite; }
+html.fx-live:not(.fx-paused) .pk-route { animation: pk-route-dash 26s linear infinite; }
+html.fx-live:not(.fx-paused) .decor-arcs { animation: pk-arcs-turn 40s linear infinite; }
+html.fx-paused *, html.fx-paused *::before, html.fx-paused *::after { animation-play-state: paused !important; }
+/* Scroll/view-driven layer: one source per element, no timed loop on these. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    html.js .burst-orbit-one { animation: pk-orbit-spin linear both; animation-timeline: scroll(root); }
-    html.js .burst-orbit-two { animation: pk-orbit-spin-reverse linear both; animation-timeline: scroll(root); }
-    html.js .burst-core { animation: pk-core-float linear both; animation-timeline: view(); }
     html.js .status-stamp { animation: pk-stamp-sway linear both; animation-timeline: view(); }
-    html.js .status-dot { animation: pk-status-glow linear both; animation-timeline: view(); }
     html.js .scooter-art { animation: pk-scooter-drift linear both; animation-timeline: view(); }
-    html.js .pk-route { animation: pk-route-dash linear both; animation-timeline: scroll(root); }
-    html.js .decor-arcs { animation: pk-arcs-turn linear both; animation-timeline: scroll(root); }
     html.js .decor-scooter { animation: pk-scooter-roll linear both; animation-timeline: view(); }
     html.js .section-index { animation: pk-index-slide linear both; animation-timeline: view(); }
     html.js .planning-item { animation: pk-item-sweep linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
     html.js .faq-item { animation: pk-item-sweep linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
   }
 }
-/* Gentle always-on ambient motion, WCAG 2.2.2-compliant via the Pause-motion control
-   (html.fx-paused); fully disabled under prefers-reduced-motion. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not(.fx-paused) .burst-orbit-one { animation: pk-orbit-spin 46s linear infinite; }
-  html.js:not(.fx-paused) .burst-orbit-two { animation: pk-orbit-spin-reverse 64s linear infinite; }
-  html.js:not(.fx-paused) .burst-core { animation: pk-core-float 7s var(--ease-standard) infinite alternate; }
-  html.js:not(.fx-paused) .status-dot { animation: pk-status-glow 2.6s var(--ease-standard) infinite; }
-  html.js:not(.fx-paused) .pk-route { animation: pk-route-dash 26s linear infinite; }
-  html.js:not(.fx-paused) .decor-arcs { animation: pk-arcs-turn 40s linear infinite; }
-}
-html.fx-paused *, html.fx-paused *::before, html.fx-paused *::after { animation-play-state: paused !important; }
 @keyframes pk-orbit-spin { from { transform: rotate(-24deg) scaleX(.78); } to { transform: rotate(336deg) scaleX(.78); } }
 @keyframes pk-orbit-spin-reverse { from { transform: rotate(38deg) scaleY(.69); } to { transform: rotate(-322deg) scaleY(.69); } }
 @keyframes pk-core-float { from { translate: 0 -1.5%; } to { translate: 0 1.5%; } }
@@ -255,9 +257,19 @@ html.fx-paused *, html.fx-paused *::before, html.fx-paused *::after { animation-
 @keyframes pk-item-sweep { from { transform: translateX(18px); } to { transform: none; } }
 
 @supports (animation-timeline: view()) {
-  html.fx-ready:not(.fx-static) .hero-art { animation: pk-hero-exit linear both; animation-timeline: view(); animation-range: exit 0% exit 92%; }
+  html.js:not(.fx-static) .hero-art { animation: pk-hero-exit linear both; animation-timeline: view(); animation-range: exit 0% exit 92%; }
 }
 @keyframes pk-hero-exit { to { transform: translateY(7%) scale(.96); opacity: .5; } }
+
+/* One-shot hero entrance: transform only (the headline is never hidden or faded), < 1 s. */
+@media (prefers-reduced-motion: no-preference) {
+  html.fx-live:not(.fx-static) .hero-copy > * { animation: pk-hero-in .7s var(--ease-out) both; }
+  html.js:not(.fx-static) .hero-copy > :nth-child(2) { animation-delay: .07s; }
+  html.js:not(.fx-static) .hero-copy > :nth-child(3) { animation-delay: .14s; }
+  html.js:not(.fx-static) .hero-copy > :nth-child(4) { animation-delay: .21s; }
+  html.js:not(.fx-static) .hero-copy > :nth-child(5) { animation-delay: .28s; }
+}
+@keyframes pk-hero-in { from { transform: translateY(20px); } to { transform: none; } }
 
 /* ---- Decorative scooter line-art and section backgrounds (inline SVG, no external assets) ---- */
 .hero, .planning-section, .status-section, .intro-band, .faq-section { position: relative; overflow: clip; }
@@ -277,22 +289,21 @@ html.fx-paused *, html.fx-paused *::before, html.fx-paused *::after { animation-
 
 /* Pause-motion control (WCAG 2.2.2 pause mechanism for the ambient layer) */
 .motion-toggle {
-  display: inline-flex; align-items: center; gap: .35rem;
+  min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   border: 1px solid color-mix(in srgb, var(--sea) 25%, transparent);
   background: transparent; color: var(--sea);
-  font: inherit; font-size: .72rem; letter-spacing: .02em;
-  padding: .3rem .6rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .02em;
+  padding: .35rem .65rem; border-radius: 999px; cursor: pointer; flex: 0 0 auto; white-space: nowrap;
 }
 .motion-toggle:hover { border-color: var(--coral); color: var(--coral); }
 .motion-toggle:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
-.motion-toggle[aria-pressed="false"] { border-style: dashed; }
-.motion-toggle-footer { font-size: .78rem; }
-@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
-@media (max-width: 640px) { .motion-toggle-label { display: none; } .motion-toggle { padding: .3rem .5rem; } }
+.motion-toggle[aria-pressed="false"] { border-style: dashed; color: var(--ink-soft); }
+.motion-toggle-footer { min-height: 44px; font-size: .78rem; }
+@media (max-width: 767px) { .motion-toggle-label { display: none; } .motion-toggle { min-width: 40px; padding: .35rem .5rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  html:not(.fx-motion-on) *, html:not(.fx-motion-on) *::before, html:not(.fx-motion-on) *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 @media (prefers-contrast: more) {
   :root { --ink-soft: var(--contrast-ink-soft); --line: var(--contrast-line); }
