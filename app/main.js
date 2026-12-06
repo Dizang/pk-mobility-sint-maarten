@@ -10,23 +10,36 @@
   }
   root.classList.add('fx-ready');
 
-  /* ---- One-shot section reveals (never on the hero; once only, no replay) ---- */
+  /* ---- One-shot section reveals (never on the hero; once only, no replay).
+     Checked directly on load and scroll (cheap: a dozen elements) so a reveal never
+     depends on rAF or IntersectionObserver delivery timing in throttled tabs. ---- */
   const revealables = Array.from(document.querySelectorAll('[data-fx-reveal]'));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fx-in');
-          io.unobserve(entry.target);
-        }
+  let pending = revealables.slice();
+  function revealInViewport() {
+    pending = pending.filter((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('fx-in');
+        return false;
       }
-    }, { rootMargin: '0px 0px -12% 0px' });
-    revealables.forEach((el) => io.observe(el));
-  } else {
-    revealables.forEach((el) => el.classList.add('fx-in'));
+      return true;
+    });
+    if (!pending.length) {
+      window.removeEventListener('scroll', revealInViewport);
+      window.removeEventListener('resize', revealInViewport);
+    }
   }
+  window.addEventListener('scroll', revealInViewport, { passive: true });
+  window.addEventListener('resize', revealInViewport, { passive: true });
+  /* Occluded/background windows can skip scroll-event delivery entirely; poll briefly
+     as a fallback so in-view content is never left hidden. */
+  const revealTimer = window.setInterval(() => {
+    revealInViewport();
+    if (!pending.length) window.clearInterval(revealTimer);
+  }, 250);
+  revealInViewport();
 
-  /* ---- Hero burst canvas: one-time burst, then a slow ambient drift while the hero is on screen ---- */
+  /* ---- Hero burst canvas: one short burst at load, then the field is redrawn only while the
+     reader scrolls (rotation follows scroll position) and stays still at rest, per WCAG 2.2.2. ---- */
   const field = document.querySelector('[data-fx-motion="hero-burst"][data-fx-enter="native-burst"]');
   const canvas = field?.querySelector('.burst-canvas');
   const context = canvas?.getContext('2d', { alpha: true });
@@ -55,17 +68,6 @@
   }));
   const duration = 760;
   const startedAt = performance.now();
-  let burstDone = false;
-  let heroVisible = true;
-  let raf = 0;
-
-  const heroObserver = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => {
-        heroVisible = entries[0]?.isIntersecting ?? true;
-        if (heroVisible && burstDone && !raf) raf = window.requestAnimationFrame(ambient);
-      }, { threshold: 0.05 })
-    : null;
-  heroObserver?.observe(field);
 
   function drawRays(spin, alphaScale, innerBase, lengthScale) {
     for (const ray of rays) {
@@ -92,26 +94,25 @@
     const fade = Math.sin(Math.PI * progress) * (1 - progress * 0.25);
     context.clearRect(0, 0, cssSize, cssSize);
     drawRays(progress * 0.35, fade * 0.9, 0.12 + eased * 0.08, eased);
-    if (progress < 1) {
-      raf = window.requestAnimationFrame(draw);
-    } else {
-      burstDone = true;
-      raf = 0;
-      window.requestAnimationFrame(ambient);
-    }
-  }
-
-  function ambient(now) {
-    raf = 0;
-    if (!heroVisible) return;
-    context.clearRect(0, 0, cssSize, cssSize);
-    const spin = ((now - startedAt) / 1000) * 0.12;
-    const breathe = 0.16 + Math.sin(((now - startedAt) / 1000) * 0.9) * 0.05;
-    drawRays(spin, breathe, 0.2, 0.82);
-    raf = window.requestAnimationFrame(ambient);
+    if (progress < 1) window.requestAnimationFrame(draw);
+    else context.clearRect(0, 0, cssSize, cssSize);
   }
 
   window.requestAnimationFrame(draw);
+
+  /* Redraw the field from scroll position only — no clock loop; still when the reader is still. */
+  let scrollRaf = 0;
+  function drawFromScroll() {
+    scrollRaf = 0;
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / max));
+    context.clearRect(0, 0, cssSize, cssSize);
+    drawRays(p * 2.6, 0.16 + 0.07 * Math.sin(p * 6.28318), 0.2, 0.82);
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(drawFromScroll);
+  }, { passive: true });
 
   /* ---- Subtle hero-art tilt on fine pointers (springs back on leave) ---- */
   const finePointer = window.matchMedia?.('(pointer: fine)')?.matches;
