@@ -195,6 +195,57 @@ h1, h2, h3, p { margin-top: 0; }
   .hero h1 { font-size: 3rem; }
   .hero-art { width: min(86vw, 20rem); }
 }
+/* ---- Motion layer (JS-gated; content stays visible without JS, on init failure, and under reduced motion) ---- */
+html:not(.js) .scroll-progress { display: none; }
+.scroll-progress { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; }
+.scroll-progress::before { width: 100%; height: 100%; content: ""; display: block; background: var(--coral); transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  html.js .scroll-progress::before { animation: pk-progress-grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes pk-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+html.fx-failed [data-fx-reveal], html:not(.js) [data-fx-reveal] { opacity: 1; transform: none; }
+html.fx-ready:not(.fx-static) [data-fx-reveal] {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--fx-i, 0) * 70ms);
+}
+html.fx-ready:not(.fx-static) [data-fx-reveal].fx-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .burst-orbit-one { animation: pk-orbit-spin 46s linear infinite; }
+  html.js .burst-orbit-two { animation: pk-orbit-spin-reverse 64s linear infinite; }
+  html.js .burst-core { animation: pk-core-float 7s var(--ease-standard) infinite alternate; }
+  html.js .status-stamp { animation: pk-stamp-sway 9s ease-in-out infinite alternate; }
+  html.js .status-dot { animation: pk-status-pulse 2.6s var(--ease-standard) infinite; }
+}
+@keyframes pk-orbit-spin { from { transform: rotate(-24deg) scaleX(.78); } to { transform: rotate(336deg) scaleX(.78); } }
+@keyframes pk-orbit-spin-reverse { from { transform: rotate(38deg) scaleY(.69); } to { transform: rotate(-322deg) scaleY(.69); } }
+@keyframes pk-core-float { from { translate: 0 -1.5%; } to { translate: 0 1.5%; } }
+@keyframes pk-stamp-sway { from { rotate: 4deg; } to { rotate: 12deg; } }
+@keyframes pk-status-pulse { 0%, 100% { box-shadow: 0 0 0 3px var(--coral-glow); } 50% { box-shadow: 0 0 0 6px var(--coral-glow); } }
+
+@supports (animation-timeline: view()) {
+  html.fx-ready:not(.fx-static) .hero-art { animation: pk-hero-exit linear both; animation-timeline: view(); animation-range: exit 0% exit 92%; }
+}
+@keyframes pk-hero-exit { to { transform: translateY(7%) scale(.96); opacity: .5; } }
+
+/* ---- Decorative scooter line-art and section backgrounds (inline SVG, no external assets) ---- */
+.hero, .planning-section, .status-section, .intro-band { position: relative; overflow: clip; }
+.hero > .hero-copy, .hero > .hero-art, .planning-section > .section-heading, .planning-section > .planning-list, .status-section > .section-wrap, .intro-band > .section-wrap { position: relative; z-index: 1; }
+.bg-decor { position: absolute; z-index: 0; pointer-events: none; }
+.decor-route { right: 0; bottom: -.5rem; width: 100%; height: clamp(5rem, 12vw, 10rem); color: var(--sand); opacity: .4; }
+.decor-arcs { top: -7rem; right: -7rem; width: clamp(16rem, 30vw, 26rem); color: var(--sea); opacity: .1; }
+.decor-scooter { bottom: -1.5rem; left: -2rem; width: clamp(11rem, 22vw, 17rem); color: var(--white); opacity: .1; }
+.scooter-art { width: 8.5rem; max-width: 60%; height: auto; margin: 0 0 .4rem; color: var(--sand); }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .pk-route { animation: pk-route-dash 26s linear infinite; }
+}
+@keyframes pk-route-dash { to { stroke-dashoffset: -480; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .pk-float { animation: pk-core-float 6s var(--ease-standard) infinite alternate; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }

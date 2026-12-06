@@ -9,10 +9,23 @@
     <meta property="og:title" content="P&K Mobility — Sint Maarten">
     <meta property="og:description" content="A mobility scooter rental concept in development for Sint Maarten. Details to follow as arrangements are confirmed.">
     <title>P&K Mobility — Sint Maarten</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        window.setTimeout(function () {
+          if (!root.classList.contains('fx-ready')) {
+            root.classList.remove('js');
+            root.classList.add('fx-failed');
+          }
+        }, 3000);
+      })();
+    </script>
     <link rel="stylesheet" href="./ds/styles.css">
     <script src="./app/main.js" defer></script>
   </head>
   <body>
+    <span class="scroll-progress" aria-hidden="true"></span>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar" id="top">
       <a class="wordmark" href="#top" aria-label="P and K Mobility, top of page">
@@ -29,6 +42,9 @@
 
     <main id="main">
       <section class="hero section-wrap" aria-labelledby="hero-title">
+        <svg class="bg-decor decor-route" viewBox="0 0 1200 160" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path class="pk-route" d="M0 118C160 58 320 142 480 96 640 50 800 134 960 90 1062 62 1142 86 1200 70" stroke-dasharray="10 14"/>
+        </svg>
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Mobility scooter rentals · Sint Maarten</p>
           <h1 id="hero-title">A mobility-rental idea, taking shape.</h1>
@@ -53,11 +69,27 @@
       <section class="intro-band" id="idea" aria-labelledby="idea-title">
         <div class="section-wrap intro-grid">
           <p class="section-index">01 <span>—</span> THE IDEA</p>
-          <div class="intro-content">
+          <div class="intro-content" data-fx-reveal>
             <h2 id="idea-title">More choice in how you move.</h2>
             <p>P&amp;K Mobility is exploring a mobility scooter rental service for Sint Maarten. Before any bookings can open, the equipment, service area, rates and handoff arrangements need to be confirmed.</p>
           </div>
-          <div class="intro-aside">
+          <div class="intro-aside" data-fx-reveal style="--fx-i:1">
+            <svg class="scooter-art pk-float" viewBox="0 0 264 156" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="60" cy="116" r="22"/>
+              <circle cx="60" cy="116" r="8"/>
+              <circle cx="212" cy="116" r="22"/>
+              <circle cx="212" cy="116" r="8"/>
+              <path d="M36 96a25 25 0 0 1 48-4h70"/>
+              <path d="M154 92l42-50"/>
+              <path d="M196 42h32"/>
+              <path d="M212 116l-16-74"/>
+              <circle cx="222" cy="56" r="6"/>
+              <path d="M96 92V64"/>
+              <rect x="76" y="50" width="44" height="14" rx="7"/>
+              <path d="M78 50V32"/>
+              <rect x="26" y="56" width="32" height="26" rx="4"/>
+              <path d="M18 150h228" stroke-dasharray="1 12"/>
+            </svg>
             <span class="aside-mark" aria-hidden="true">P&amp;K</span>
             <p>Planned with care.<br>Details to follow.</p>
           </div>
@@ -65,23 +97,29 @@
       </section>
 
       <section class="planning-section section-wrap" id="planning" aria-labelledby="planning-title">
-        <div class="section-heading">
+        <svg class="bg-decor decor-arcs" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="200" cy="200" r="70"/>
+          <circle cx="200" cy="200" r="120" stroke-dasharray="4 10"/>
+          <circle cx="200" cy="200" r="170"/>
+          <circle cx="200" cy="200" r="220" stroke-dasharray="4 10"/>
+        </svg>
+        <div class="section-heading" data-fx-reveal>
           <p class="section-index">02 <span>—</span> BEFORE BOOKINGS</p>
           <h2 id="planning-title">The details come first.</h2>
           <p class="section-lede">A useful service starts with clear, confirmed information—not guesses.</p>
         </div>
         <div class="planning-list">
-          <article class="planning-item">
+          <article class="planning-item" data-fx-reveal>
             <span class="item-number">01</span>
             <div><h3>Equipment</h3><p>Models, features and availability are still being determined.</p></div>
             <span class="item-state">To be confirmed</span>
           </article>
-          <article class="planning-item">
+          <article class="planning-item" data-fx-reveal style="--fx-i:1">
             <span class="item-number">02</span>
             <div><h3>Service area</h3><p>Locations and handoff arrangements have not been announced.</p></div>
             <span class="item-state">To be confirmed</span>
           </article>
-          <article class="planning-item">
+          <article class="planning-item" data-fx-reveal style="--fx-i:2">
             <span class="item-number">03</span>
             <div><h3>Rates &amp; booking</h3><p>Pricing, terms and booking availability are not yet published.</p></div>
             <span class="item-state">To be confirmed</span>
@@ -90,35 +128,54 @@
       </section>
 
       <section class="status-section" id="status" aria-labelledby="status-title">
+        <svg class="bg-decor decor-scooter" viewBox="0 0 264 156" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="60" cy="116" r="22"/>
+          <circle cx="60" cy="116" r="8"/>
+          <circle cx="88" cy="118" r="18"/>
+          <circle cx="212" cy="116" r="22"/>
+          <circle cx="212" cy="116" r="8"/>
+          <circle cx="236" cy="118" r="18"/>
+          <path d="M36 96a25 25 0 0 1 48-4h70"/>
+          <path d="M154 92l42-50"/>
+          <path d="M196 42h32"/>
+          <path d="M212 116l-16-74"/>
+          <circle cx="222" cy="56" r="6"/>
+          <path d="M96 92V64"/>
+          <rect x="76" y="50" width="44" height="14" rx="7"/>
+          <path d="M78 50V32"/>
+          <rect x="26" y="56" width="32" height="26" rx="4"/>
+          <path d="M44 56V18"/>
+          <path d="M44 18l20 7-20 7z" fill="currentColor" stroke="none"/>
+        </svg>
         <div class="section-wrap status-inner">
-          <div class="status-kicker"><span class="status-dot status-dot-light" aria-hidden="true"></span>Current status</div>
-          <div class="status-copy">
+          <div class="status-kicker" data-fx-reveal><span class="status-dot status-dot-light" aria-hidden="true"></span>Current status</div>
+          <div class="status-copy" data-fx-reveal style="--fx-i:1">
             <h2 id="status-title">Still in the planning stage.</h2>
             <p>P&amp;K Mobility is not accepting reservations or payments. Service locations, operating details and a start date will be shared only when confirmed.</p>
           </div>
-          <span class="status-stamp" aria-hidden="true">NOT<br>BOOKING<br>YET</span>
+          <span class="status-stamp" aria-hidden="true" data-fx-reveal style="--fx-i:2">NOT<br>BOOKING<br>YET</span>
         </div>
       </section>
 
       <section class="faq-section section-wrap" id="questions" aria-labelledby="faq-title">
-        <div class="faq-heading">
+        <div class="faq-heading" data-fx-reveal>
           <p class="section-index">03 <span>—</span> GOOD TO KNOW</p>
           <h2 id="faq-title">A few questions, answered.</h2>
         </div>
         <div class="faq-list">
-          <article class="faq-item">
+          <article class="faq-item" data-fx-reveal>
             <h3>Can I book a scooter now?</h3>
             <p>No. P&amp;K Mobility is not accepting reservations or payments.</p>
           </article>
-          <article class="faq-item">
+          <article class="faq-item" data-fx-reveal style="--fx-i:1">
             <h3>Where will the service operate?</h3>
             <p>The service area and handoff locations have not been confirmed.</p>
           </article>
-          <article class="faq-item">
+          <article class="faq-item" data-fx-reveal style="--fx-i:2">
             <h3>What will the rental cost?</h3>
             <p>Rates and rental terms have not been announced.</p>
           </article>
-          <article class="faq-item">
+          <article class="faq-item" data-fx-reveal style="--fx-i:3">
             <h3>When will P&amp;K Mobility launch?</h3>
             <p>No launch date has been announced.</p>
           </article>
