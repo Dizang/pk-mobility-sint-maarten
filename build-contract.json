@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": {
+    "slug": "pk-mobility-sint-maarten",
+    "title": "P&K Mobility — Sint Maarten",
+    "brand": "P&K Mobility",
+    "type": "prelaunch-landing-page",
+    "audience": "public-customer-facing-review-draft",
+    "motionDial": "bold",
+    "websiteOnly": true,
+    "buildDir": ".",
+    "targetDir": "."
+  },
+  "designSystem": {
+    "source": "custom-user-direction",
+    "tokensCss": "ds/styles.css",
+    "fonts": [],
+    "radiusToken": "var(--radius-soft)",
+    "productionCleanVisibleCopy": true
+  },
+  "sections": [
+    { "id": "top", "role": "hero", "surface": "light", "renderer": "dom-css" },
+    { "id": "idea", "role": "concept", "surface": "dark", "renderer": "dom" },
+    { "id": "planning", "role": "planning-status", "surface": "light", "renderer": "dom" },
+    { "id": "status", "role": "prelaunch-status", "surface": "sea", "renderer": "dom" },
+    { "id": "questions", "role": "faq", "surface": "light", "renderer": "dom-details" }
+  ],
+  "requiredFeatures": [
+    "data-fx-motion=\"hero-burst\"",
+    "window.matchMedia('(prefers-reduced-motion: reduce)')",
+    "canvas?.getContext('2d'",
+    "window.requestAnimationFrame(draw)",
+    "data-motion-toggle",
+    "fx-live",
+    "href=\"./ds/styles.css",
+    "src=\"./app/main.js"
+  ],
+  "models3d": [],
+  "assets": {
+    "photography": [],
+    "screenshots": [],
+    "icons": [],
+    "maps": []
+  },
+  "copyAndData": {
+    "illustrativeMetrics": [],
+    "sourcedMetrics": [],
+    "realisticMaterialsDisclosedInHandoff": []
+  },
+  "publicationGate": {
+    "ownerCopyApprovalRequired": true,
+    "userMustConfirmPublicRepositoryAndDeployment": true,
+    "repositoryCreated": true,
+    "published": true,
+    "publicationLog": "2026-12-06: deployed at Izlah's explicit instruction to https://dizang.github.io/pk-mobility-sint-maarten/ (repo Dizang/pk-mobility-sint-maarten, Pages from main). Commits: 2759ecb initial, PR #2 c597084 scroll motion, PR #3 9e7d321 ambient motion + toggle, PR #4 mobile motion rework. Sharon/Alberto written copy approval still outstanding.",
+    "knownDeviation": "Ambient (always-on) motion is intentional (user request). WCAG 2.2.2 pause requirement is met by the Background-motion control in the topbar and footer: it sets html.fx-paused (all animations paused) and persists the choice; the scroll sweep now probes the control and verifies it stops every animation, so all 12 scenarios PASS (long-motion and ambient-canvas findings are recorded as accepted notes). Reduced-motion visitors get a static page by default with the same control as an explicit opt-in; timed animations only run when the motion JS is live (html.fx-live)."
+  }
+}

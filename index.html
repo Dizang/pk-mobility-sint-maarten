@@ -21,8 +21,8 @@
         }, 3000);
       })();
     </script>
-    <link rel="stylesheet" href="./ds/styles.css">
-    <script src="./app/main.js" defer></script>
+    <link rel="stylesheet" href="./ds/styles.css?v=20261206d">
+    <script src="./app/main.js?v=20261206d" defer></script>
   </head>
   <body>
     <span class="scroll-progress" aria-hidden="true"></span>
@@ -37,10 +37,12 @@
         <a href="#planning">What’s being planned</a>
         <a href="#questions">Questions</a>
       </nav>
-      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Pre-launch</span>
-      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" title="Pause background motion">
-        <span class="motion-toggle-icon" aria-hidden="true">⏸</span><span class="motion-toggle-label">Pause motion</span>
-      </button>
+      <div class="topbar-status">
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Pre-launch</span>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" aria-label="Background motion" title="Pause background motion">
+          <span class="motion-toggle-icon" aria-hidden="true">⏸</span><span class="motion-toggle-label">Motion</span>
+        </button>
+      </div>
     </header>
 
     <main id="main">
@@ -193,8 +195,8 @@
           <span class="wordmark-name">Mobility</span>
         </a>
         <p>Sint Maarten <span aria-hidden="true">·</span> Service details to follow</p>
-        <button type="button" class="motion-toggle motion-toggle-footer" data-motion-toggle aria-pressed="true">
-          <span class="motion-toggle-icon" aria-hidden="true">⏸</span><span class="motion-toggle-label">Pause motion</span>
+        <button type="button" class="motion-toggle motion-toggle-footer" data-motion-toggle aria-pressed="true" aria-label="Background motion" title="Pause background motion">
+          <span class="motion-toggle-icon" aria-hidden="true">⏸</span><span class="motion-toggle-label">Motion</span>
         </button>
         <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
