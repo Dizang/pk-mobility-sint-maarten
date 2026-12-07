@@ -50,7 +50,7 @@
     "visualRegression": "INCONCLUSIVE until baselines are committed",
     "repositoryCreated": true,
     "published": true,
-    "publicationLog": "2026-12-06: initial publish (2759ecb), scroll motion (PR #2 c597084), ambient motion + pause control (PR #3 9e7d321), mobile motion rework (PR #4 59dddc0). PR #5: full 2035 redesign (dark holographic interface, ambient + scroll motion) with a schematic map built from real territory outlines (GADM 4.1, CC BY 4.0); the French side is context only and no service area is implied. Sharon/Alberto written copy approval still outstanding.",
+    "publicationLog": "2026-12-06: initial publish (2759ecb), scroll motion (PR #2 c597084), ambient motion + pause control (PR #3 9e7d321), mobile motion rework (PR #4 59dddc0). 2026-12-07: 2035 interface + real island geometry (PR #5 31ecccf), schematic edge tidy (PR #6 012a788). Release sweep on the final build: 12/12 scenarios PASS (desktop/tablet/mobile x motion/reduce/nojs/initfail); release verdict INCONCLUSIVE only because no visual baselines are committed. Sharon/Alberto written copy approval still outstanding.",
     "knownDeviation": "Ambient (always-on) motion is intentional at the owner's request. WCAG 2.2.2 is met by the Background-motion control in the header and footer (sets html.fx-paused, pauses every animation, persists the choice). The scroll sweep probes [data-motion-toggle] and accepts long-running motion only when clicking it stops every animation. Timed animation only runs under html.fx-live, which main.js sets after wiring the control — a blocked bundle leaves a fully static page."
   },
   "dataSources": [
