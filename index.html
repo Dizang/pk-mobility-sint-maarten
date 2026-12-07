@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#102f3a">
-    <meta name="description" content="P&K Mobility is developing a mobility scooter rental concept for Sint Maarten. Service details and booking availability are not yet confirmed.">
+    <meta name="theme-color" content="#04070f">
+    <meta name="description" content="P&amp;K Mobility is developing a mobility scooter rental concept for Sint Maarten. Service details and booking availability are not yet confirmed.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="P&K Mobility — Sint Maarten">
+    <meta property="og:title" content="P&amp;K Mobility — Sint Maarten">
     <meta property="og:description" content="A mobility scooter rental concept in development for Sint Maarten. Details to follow as arrangements are confirmed.">
-    <title>P&K Mobility — Sint Maarten</title>
+    <title>P&amp;K Mobility — Sint Maarten</title>
     <script>
       (function () {
         var root = document.documentElement;
@@ -21,184 +21,252 @@
         }, 3000);
       })();
     </script>
-    <link rel="stylesheet" href="./ds/styles.css?v=20261206d">
-    <script src="./app/main.js?v=20261206d" defer></script>
+    <link rel="stylesheet" href="./ds/styles.css?v=2035b">
+    <script src="./app/main.js?v=2035b" defer></script>
   </head>
   <body>
-    <span class="scroll-progress" aria-hidden="true"></span>
+    <div class="aura" aria-hidden="true">
+      <span class="aura-blob aura-blob-a"></span>
+      <span class="aura-blob aura-blob-b"></span>
+      <span class="aura-blob aura-blob-c"></span>
+      <span class="aura-grid"></span>
+      <span class="aura-scan"></span>
+    </div>
+    <span class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></span>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="topbar" id="top">
-      <a class="wordmark" href="#top" aria-label="P and K Mobility, top of page">
-        <span class="wordmark-initials">P<span class="amp">&amp;</span>K</span>
-        <span class="wordmark-name">Mobility</span>
+
+    <header class="hud" id="top">
+      <a class="brand" href="#top" aria-label="P and K Mobility, top of page">
+        <span class="brand-mark">P<span class="brand-amp">&amp;</span>K</span>
+        <span class="brand-meta">
+          <span class="brand-name">Mobility</span>
+          <span class="brand-sub">Sint Maarten</span>
+        </span>
       </a>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#idea">The idea</a>
-        <a href="#planning">What’s being planned</a>
-        <a href="#questions">Questions</a>
+      <nav class="hud-nav" aria-label="Main navigation">
+        <a href="#idea"><span>01</span>Idea</a>
+        <a href="#system"><span>02</span>System</a>
+        <a href="#status"><span>03</span>Status</a>
+        <a href="#questions"><span>04</span>FAQ</a>
       </nav>
-      <div class="topbar-status">
-        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Pre-launch</span>
-        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" aria-label="Background motion" title="Pause background motion">
-          <span class="motion-toggle-icon" aria-hidden="true">⏸</span><span class="motion-toggle-label">Motion</span>
+      <div class="hud-actions">
+        <span class="chip chip-live"><span class="chip-dot" aria-hidden="true"></span>Pre-launch</span>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" aria-label="Background motion">
+          <span class="motion-toggle-icon" aria-hidden="true">⏸</span>
+          <span class="motion-toggle-label">Motion</span>
         </button>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero section-wrap" aria-labelledby="hero-title">
-        <svg class="bg-decor decor-route" viewBox="0 0 1200 160" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-          <path class="pk-route" d="M0 118C160 58 320 142 480 96 640 50 800 134 960 90 1062 62 1142 86 1200 70" stroke-dasharray="10 14"/>
-        </svg>
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Mobility scooter rentals · Sint Maarten</p>
-          <h1 id="hero-title">A mobility-rental idea, taking shape.</h1>
-          <p class="hero-lede">P&amp;K Mobility is developing a scooter-rental concept for Sint Maarten. Service details are still being confirmed.</p>
-          <a class="text-link" href="#idea">Explore the idea <span aria-hidden="true">↘</span></a>
-          <p class="hero-note">Bookings are not open. No launch date has been announced.</p>
-        </div>
-
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero-art" aria-hidden="true">
-          <div class="burst-field" data-fx-motion="hero-burst" data-fx-enter="native-burst">
-            <canvas class="burst-canvas" width="640" height="640" aria-hidden="true"></canvas>
-            <div class="burst-orbit burst-orbit-one"></div>
-            <div class="burst-orbit burst-orbit-two"></div>
-            <div class="burst-core"><span>01</span><small>In planning</small></div>
-            <span class="orbit-caption orbit-caption-top">SINT MAARTEN</span>
-            <span class="orbit-caption orbit-caption-bottom">DETAILS TO FOLLOW</span>
+          <div class="orb">
+            <span class="orb-ring orb-ring-a"></span>
+            <span class="orb-ring orb-ring-b"></span>
+            <span class="orb-ring orb-ring-c"></span>
+            <span class="orb-glow"></span>
+            <canvas class="orb-canvas" width="520" height="520"></canvas>
+            <span class="orb-core"><span>01</span><small>In planning</small></span>
+            <span class="orb-tick orb-tick-n">SINT MAARTEN</span>
+            <span class="orb-tick orb-tick-s">CONCEPT VISUAL</span>
           </div>
-          <p class="art-caption">A service concept in progress</p>
+        </div>
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>Mobility scooter rentals<span class="kicker-sep" aria-hidden="true">/</span>Concept 2035</p>
+          <h1 id="hero-title">Mobility,<br><span class="h1-accent">in motion.</span></h1>
+          <p class="hero-lede">P&amp;K Mobility is developing a scooter-rental concept for Sint Maarten. Equipment, service area and rates are still being confirmed.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#idea"><span>Explore the concept</span><span class="btn-arrow" aria-hidden="true">↘</span></a>
+            <a class="btn btn-ghost" href="#status">Read the status</a>
+          </div>
+          <ul class="hero-chips">
+            <li class="chip">No bookings open</li>
+            <li class="chip">No launch date</li>
+          </ul>
+        </div>
+        <div class="hero-hud" aria-hidden="true">
+          <div class="hud-stat"><span class="hud-stat-label">Status</span><span class="hud-stat-value">Planning</span></div>
+          <div class="hud-stat"><span class="hud-stat-label">Fleet</span><span class="hud-stat-value">In review</span></div>
+          <div class="hud-stat"><span class="hud-stat-label">Service area</span><span class="hud-stat-value">TBC</span></div>
+        </div>
+        <span class="hero-scroll" aria-hidden="true"><span class="hero-scroll-line"></span>Scroll</span>
+      </section>
+
+      <!-- TICKER -->
+      <div class="ticker" role="presentation" data-fx-static>
+        <div class="ticker-track">
+          <span class="ticker-run">Pre-launch<span class="ticker-dot" aria-hidden="true">◆</span>Not accepting bookings<span class="ticker-dot" aria-hidden="true">◆</span>Sint Maarten<span class="ticker-dot" aria-hidden="true">◆</span>Details to follow<span class="ticker-dot" aria-hidden="true">◆</span></span>
+          <span class="ticker-run" aria-hidden="true">Pre-launch<span class="ticker-dot">◆</span>Not accepting bookings<span class="ticker-dot">◆</span>Sint Maarten<span class="ticker-dot">◆</span>Details to follow<span class="ticker-dot">◆</span></span>
+        </div>
+        <div class="ticker-track ticker-track-rev" aria-hidden="true">
+          <span class="ticker-run ticker-run-alt">Concept 2035<span class="ticker-dot">◆</span>In development<span class="ticker-dot">◆</span>Equipment · area · rates<span class="ticker-dot">◆</span>Not confirmed<span class="ticker-dot">◆</span></span>
+          <span class="ticker-run ticker-run-alt">Concept 2035<span class="ticker-dot">◆</span>In development<span class="ticker-dot">◆</span>Equipment · area · rates<span class="ticker-dot">◆</span>Not confirmed<span class="ticker-dot">◆</span></span>
+        </div>
+      </div>
+
+      <!-- 01 IDEA -->
+      <section class="scene" id="idea" aria-labelledby="idea-title">
+        <div class="scene-head">
+          <p class="scene-index" data-fx-reveal><span>01</span>The idea</p>
+          <h2 id="idea-title" data-fx-reveal style="--i:1">More choice in<br>how you move.</h2>
+          <p class="scene-lede" data-fx-reveal style="--i:2">P&amp;K Mobility is exploring a mobility scooter rental service for Sint Maarten. Before any bookings can open, the equipment, service area, rates and handoff arrangements need to be confirmed.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card" data-fx-tilt data-fx-reveal>
+            <span class="card-glow" aria-hidden="true"></span>
+            <span class="card-num">01</span>
+            <h3>Equipment</h3>
+            <p>Models, features and availability are still being determined.</p>
+            <span class="card-state">To be confirmed</span>
+          </article>
+          <article class="card" data-fx-tilt data-fx-reveal style="--i:1">
+            <span class="card-glow" aria-hidden="true"></span>
+            <span class="card-num">02</span>
+            <h3>Service area</h3>
+            <p>Locations and handoff arrangements have not been announced.</p>
+            <span class="card-state">To be confirmed</span>
+          </article>
+          <article class="card" data-fx-tilt data-fx-reveal style="--i:2">
+            <span class="card-glow" aria-hidden="true"></span>
+            <span class="card-num">03</span>
+            <h3>Rates &amp; booking</h3>
+            <p>Pricing, terms and booking availability are not yet published.</p>
+            <span class="card-state">To be confirmed</span>
+          </article>
         </div>
       </section>
 
-      <section class="intro-band" id="idea" aria-labelledby="idea-title">
-        <div class="section-wrap intro-grid">
-          <p class="section-index">01 <span>—</span> THE IDEA</p>
-          <div class="intro-content" data-fx-reveal>
-            <h2 id="idea-title">More choice in how you move.</h2>
-            <p>P&amp;K Mobility is exploring a mobility scooter rental service for Sint Maarten. Before any bookings can open, the equipment, service area, rates and handoff arrangements need to be confirmed.</p>
+      <!-- 02 SYSTEM -->
+      <section class="scene scene-system" id="system" aria-labelledby="system-title">
+        <div class="scene-head">
+          <p class="scene-index" data-fx-reveal><span>02</span>The system</p>
+          <h2 id="system-title" data-fx-reveal style="--i:1">Designed around<br>the island.</h2>
+          <p class="scene-lede" data-fx-reveal style="--i:2">An illustrative sketch of how a rental loop could work. It is a concept visual — not a live map, and not a confirmed service area.</p>
+        </div>
+
+        <div class="map" data-fx-reveal data-fx-map>
+          <div class="map-head">
+            <span class="map-title">Concept schematic</span>
+            <span class="map-badge"><span class="map-badge-dot" aria-hidden="true"></span>Not live</span>
           </div>
-          <div class="intro-aside" data-fx-reveal style="--fx-i:1">
-            <svg class="scooter-art" viewBox="0 0 264 156" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="60" cy="116" r="22"/>
-              <circle cx="60" cy="116" r="8"/>
-              <circle cx="212" cy="116" r="22"/>
-              <circle cx="212" cy="116" r="8"/>
-              <path d="M36 96a25 25 0 0 1 48-4h70"/>
-              <path d="M154 92l42-50"/>
-              <path d="M196 42h32"/>
-              <path d="M212 116l-16-74"/>
-              <circle cx="222" cy="56" r="6"/>
-              <path d="M96 92V64"/>
-              <rect x="76" y="50" width="44" height="14" rx="7"/>
-              <path d="M78 50V32"/>
-              <rect x="26" y="56" width="32" height="26" rx="4"/>
-              <path d="M18 150h228" stroke-dasharray="1 12"/>
-            </svg>
-            <span class="aside-mark" aria-hidden="true">P&amp;K</span>
-            <p>Planned with care.<br>Details to follow.</p>
+          <svg class="map-svg" data-fx-diagram viewBox="0 0 1000 733" fill="none" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Concept coverage schematic of Sint Maarten</title>
+          <desc id="map-desc">Outline of the island of Saint Martin with the Dutch side highlighted and three numbered stops joined by a route. Illustrative only; no service area is confirmed.</desc>
+          <defs>
+          <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#37e6ff"/>
+          <stop offset="0.55%" stop-color="#8b6cff"/>
+          <stop offset="1%" stop-color="#c8ff4d"/>
+          </linearGradient>
+          </defs>
+          <path class="map-island mf-island" d="M907.8 345.1C902.3 344.8 900.9 354.9 893.2 352.1C885.6 349.4 874.2 330.3 861.8 328.6C849.4 326.9 834.0 343.2 818.8 342.0C803.6 340.7 781.0 322.5 770.4 321.0C759.8 319.5 769.9 339.2 755.3 333.1C740.7 326.9 706.3 291.7 682.7 284.1C659.1 276.4 628.7 282.1 613.7 287.2C598.8 292.4 602.1 308.5 593.2 315.2C584.2 322.0 572.7 317.9 559.9 328.0C547.1 338.0 538.9 364.2 516.3 375.7C493.7 387.1 461.9 401.4 424.4 396.7C386.9 392.0 331.3 356.8 291.3 347.7C251.3 338.6 208.1 341.2 184.2 342.0C160.3 342.7 155.1 355.4 147.9 352.1C140.7 348.9 148.5 330.4 141.3 322.2C134.0 314.1 116.3 307.3 104.3 303.2C92.3 299.0 76.3 300.1 69.3 297.4C62.2 294.8 57.0 295.2 62.0 287.2C67.0 279.3 92.8 258.0 99.5 249.7C106.3 241.4 103.4 241.1 102.5 237.6C101.6 234.1 90.6 232.5 94.1 228.7C97.5 224.9 112.1 217.0 123.1 214.7C134.1 212.4 142.2 208.2 160.0 214.7C177.9 221.2 211.7 253.0 230.2 253.5C248.6 254.1 260.3 223.8 270.7 217.9C281.1 212.0 288.6 221.4 292.5 217.9C296.4 214.4 292.3 201.2 294.3 196.9C296.3 192.5 301.3 192.4 304.6 191.8C307.9 191.2 313.0 189.9 314.3 193.1C315.6 196.3 315.0 207.1 312.5 210.9C309.9 214.7 299.7 213.6 299.1 216.0C298.6 218.3 308.0 221.3 309.4 224.9C310.8 228.5 310.9 233.8 307.6 237.6C304.3 241.4 290.9 241.6 289.5 247.8C288.1 253.9 288.6 265.6 299.1 274.5C309.7 283.4 336.5 296.5 353.0 301.2C369.5 306.0 388.6 305.5 398.4 303.2C408.1 300.8 401.0 293.8 411.7 287.2C422.4 280.7 453.5 272.3 462.5 263.7C471.5 255.1 459.4 247.5 465.5 235.7C471.7 223.9 494.7 203.7 499.4 193.1C504.1 182.5 498.5 177.9 494.0 172.1C489.4 166.2 475.8 164.5 472.2 158.1C468.5 151.6 468.5 138.6 472.2 133.3C475.8 128.0 485.5 133.6 494.0 126.3C502.4 118.9 514.8 95.3 523.0 89.4C531.2 83.4 537.1 88.0 543.0 90.6C548.8 93.3 552.2 106.1 558.1 105.3C563.9 104.4 580.9 88.5 578.0 85.5C575.2 82.6 547.7 89.5 541.1 87.5C534.5 85.4 512.1 77.7 538.4 73.5C564.6 69.2 645.2 62.0 698.7 62.0C752.1 62.0 833.4 71.3 859.0 73.5C884.5 75.6 853.5 71.5 852.1 74.7C850.6 77.9 847.2 83.4 850.3 92.5C853.4 101.7 859.9 117.4 870.8 129.4C881.8 141.5 907.0 161.5 916.2 165.1C925.4 168.7 922.3 152.6 925.9 151.1C929.5 149.6 938.8 153.0 938.0 156.2C937.2 159.4 926.4 161.9 921.1 170.2C915.7 178.4 910.5 202.8 905.9 205.8C901.4 208.8 898.9 186.8 893.8 188.0C888.8 189.2 876.8 202.8 875.7 212.8C874.6 222.8 879.0 238.7 887.2 247.8C895.3 256.9 920.8 259.6 924.7 267.5C928.6 275.5 909.2 284.6 910.8 295.5C912.4 306.4 930.4 324.2 934.4 333.1C938.3 342.0 935.8 345.5 934.4 349.0C933.0 352.5 930.3 354.7 925.9 354.1C921.5 353.4 913.2 345.5 907.8 345.1Z"/>
+          <path class="map-island sx-island" d="M184.2 342.0C207.9 341.2 256.7 339.6 291.3 347.7C325.9 355.8 367.2 382.4 391.7 390.3C416.2 398.3 417.5 397.9 438.3 395.4C459.1 393.0 496.1 386.9 516.3 375.7C536.6 364.5 547.1 338.0 559.9 328.0C572.7 317.9 584.2 322.0 593.2 315.2C602.1 308.5 600.3 292.9 613.7 287.2C627.1 281.6 650.0 273.9 673.6 281.5C697.2 289.2 739.2 326.5 755.3 333.1C771.4 339.6 759.8 319.5 770.4 321.0C781.0 322.5 803.6 340.7 818.8 342.0C834.0 343.2 849.4 326.9 861.8 328.6C874.2 330.3 886.4 349.6 893.2 352.1C900.1 354.7 900.1 344.7 902.9 343.9C905.7 343.0 912.2 343.6 910.2 347.1C908.2 350.6 892.1 356.1 890.8 364.9C889.5 373.7 902.9 388.7 902.3 399.9C901.7 411.0 893.3 425.7 887.2 431.7C881.0 437.6 871.3 428.7 865.4 435.5C859.6 442.3 854.0 464.8 852.1 472.4C850.2 480.0 850.0 479.8 853.9 481.3C857.8 482.8 874.1 479.0 875.7 481.3C877.3 483.6 864.7 490.9 863.6 495.3C862.5 499.8 875.4 500.9 869.0 508.0C862.7 515.1 829.7 528.0 825.5 537.9C821.2 547.9 844.5 562.5 843.6 567.9C842.7 573.2 824.0 566.5 820.0 569.8C816.1 573.0 822.6 580.8 820.0 587.6C817.5 594.4 811.9 606.1 804.9 610.5C797.9 614.8 786.1 606.0 778.3 613.7C770.5 621.3 767.0 648.9 758.3 656.3C749.7 663.7 732.5 663.8 726.3 658.2C720.0 652.6 720.6 630.2 720.8 622.6C721.0 614.9 727.7 615.0 727.5 612.4C727.3 609.7 723.4 603.2 719.6 606.7C715.8 610.2 708.2 629.6 704.5 633.4C700.7 637.2 693.9 636.0 697.2 629.6C700.5 623.1 719.4 605.1 724.4 594.6C729.5 584.1 728.1 571.9 727.5 566.6C726.9 561.3 720.5 565.7 720.8 562.8C721.1 559.8 730.6 552.9 729.3 548.8C728.0 544.6 724.9 541.2 713.0 537.9C701.0 534.7 667.2 528.2 657.3 529.0C647.4 529.9 657.3 538.6 653.7 543.0C650.0 547.5 637.4 546.9 635.5 555.8C633.6 564.7 642.2 587.7 642.2 596.5C642.2 605.3 638.6 607.7 635.5 608.6C632.4 609.4 624.8 607.7 623.4 601.6C622.0 595.4 630.1 578.1 627.0 571.7C624.0 565.2 614.8 560.4 605.3 562.8C595.7 565.1 581.4 587.5 569.6 585.7C557.8 583.9 544.0 553.7 534.5 551.9C525.0 550.1 517.7 572.7 512.7 574.9C507.7 577.0 505.0 570.2 504.2 564.7C503.4 559.2 510.1 547.4 507.9 541.8C505.6 536.1 499.4 532.7 490.9 530.9C482.5 529.1 466.0 528.9 457.0 530.9C448.1 533.0 441.8 545.2 437.1 543.0C432.3 540.9 433.7 523.5 428.6 518.2C423.6 512.9 409.7 515.9 406.8 511.2C404.0 506.6 408.0 496.4 411.7 490.2C415.3 484.1 428.8 478.8 428.6 474.3C428.4 469.9 415.5 469.1 410.5 463.5C405.4 457.9 407.9 446.1 398.4 440.6C388.8 435.1 366.7 431.3 353.0 430.4C339.3 429.6 324.0 433.8 316.1 435.5C308.2 437.2 308.3 433.5 305.8 440.6C303.3 447.7 303.5 471.0 301.0 478.1C298.4 485.2 293.2 486.8 290.7 483.2C288.2 479.6 290.9 460.6 285.8 456.5C280.8 452.4 264.1 461.9 260.4 458.4C256.8 454.9 268.5 441.3 264.1 435.5C259.6 429.7 239.8 431.4 233.8 423.4C227.9 415.5 231.5 393.1 228.4 387.8C225.2 382.5 218.9 393.1 215.1 391.6C211.2 390.1 212.3 381.6 205.4 378.9C198.4 376.1 182.7 379.5 173.3 375.1C163.9 370.6 147.3 357.7 149.1 352.1C150.9 346.6 160.5 342.7 184.2 342.0Z"/>
+          <path class="map-lagoon" d="M429.6 301.7L429.2 307.1L424.6 314.9L421.6 314.4L420.9 316.1L418.7 314.1L419.1 316.1L416.7 314.8L416.3 316.2L414.5 316.5L414.0 318.5L413.5 317.7L410.4 321.1L409.2 320.6L406.2 323.3L403.4 322.7L395.6 325.4L393.0 323.6L389.8 325.8L389.2 327.6L387.5 326.4L387.2 324.5L384.6 324.0L382.8 325.4L378.0 324.0L372.3 320.3L366.7 320.7L363.5 318.1L361.6 320.6L360.3 320.7L351.0 316.0L345.1 318.6L338.0 325.4L331.1 326.5L326.9 321.4L330.3 321.3L337.7 314.6L337.9 311.5L333.7 308.5L328.4 307.0L326.7 307.5L318.8 304.5L316.0 302.1L309.0 300.2L305.4 295.3L302.3 294.1L300.8 292.1L297.8 291.5L296.0 288.2L291.4 286.2L281.1 276.0L276.9 269.2L269.0 260.4L265.3 257.3L263.9 257.3L256.8 260.8L248.4 268.7L249.6 266.6L245.6 266.6L244.6 270.5L245.0 269.0L243.3 269.1L238.5 273.0L238.4 274.2L232.3 278.0L227.3 279.5L225.0 282.4L222.8 289.0L220.6 291.5L217.7 292.3L213.5 289.7L213.3 288.6L211.3 288.8L212.0 289.5L211.1 290.8L217.3 293.6L214.3 294.0L214.7 295.7L216.1 294.9L217.0 295.7L215.5 299.1L216.9 300.9L212.7 305.6L205.1 309.9L203.3 309.9L201.2 312.6L202.7 309.6L201.3 309.0L195.1 309.7L191.5 308.4L189.9 309.4L190.5 310.2L189.6 310.2L186.8 317.4L188.2 333.6L187.5 338.6L186.0 343.5L183.1 347.4L181.9 345.6L176.5 346.1L177.1 349.9L181.6 349.2L181.7 352.2L188.0 354.1L193.8 349.2L203.4 346.5L209.7 348.1L221.6 347.2L229.6 350.5L228.1 351.9L231.1 357.2L237.1 360.6L238.8 362.8L240.8 363.0L248.4 353.1L256.6 351.1L263.4 352.4L264.2 351.0L264.0 352.8L266.8 353.4L275.5 350.8L286.0 353.3L291.5 356.1L295.5 360.6L296.5 376.8L311.7 392.8L317.7 391.4L319.0 392.0L321.7 410.7L328.0 411.3L330.5 410.0L334.4 410.4L337.4 412.9L341.8 413.6L358.8 412.9L361.5 411.4L376.6 408.9L376.7 407.9L384.0 408.3L385.7 410.1L389.7 409.7L388.2 406.8L388.5 404.0L391.9 399.7L392.7 400.2L390.4 404.7L392.2 408.7L399.7 407.4L403.1 401.8L409.1 401.1L410.7 405.3L408.4 408.1L409.8 421.9L404.2 423.4L405.1 424.4L403.5 424.9L404.3 426.6L405.7 425.4L408.8 429.0L407.3 431.7L412.7 438.3L419.5 443.6L418.8 444.3L427.7 461.9L428.3 461.5L431.8 465.5L434.3 465.0L434.0 466.8L437.3 468.6L437.3 469.6L444.5 468.2L446.2 474.3L452.5 474.0L456.3 470.5L457.6 470.7L457.4 473.0L460.2 475.9L459.6 476.4L462.2 478.0L460.0 479.7L465.9 483.9L469.3 490.0L471.2 491.6L479.4 493.2L482.1 495.9L482.6 492.3L477.4 473.5L477.8 468.2L475.6 464.2L475.4 460.3L473.9 460.1L472.8 456.4L477.1 454.9L475.1 452.5L471.4 454.9L471.1 453.3L473.1 451.3L471.0 452.6L471.5 451.5L470.4 452.1L468.2 447.4L462.8 443.3L463.0 436.1L461.3 434.4L454.7 432.7L451.9 421.6L452.4 417.6L449.5 417.4L448.4 413.0L447.2 412.0L447.9 404.6L452.4 400.1L450.8 398.0L457.7 395.8L458.8 391.0L458.2 388.0L451.0 378.4L445.0 375.2L437.5 374.5L430.5 377.1L425.4 375.1L419.0 374.2L415.1 370.7L413.8 364.1L415.5 352.2L420.6 349.2L422.7 349.6L426.1 352.5L431.3 360.3L438.7 363.3L445.1 362.5L444.3 352.9L445.8 344.3L449.8 335.9L451.3 323.1L452.8 319.4L455.8 317.1L460.3 310.4L459.6 302.0L457.8 302.1L458.6 299.6L459.9 299.2L458.8 294.1L461.5 290.1L461.7 287.0L465.0 282.1L465.2 279.9L467.9 277.6L467.6 276.2L464.9 274.6L465.3 274.0L467.0 275.2L468.3 273.2L465.3 269.9L461.5 274.4L455.3 277.7L456.0 279.3L453.9 281.3L452.3 279.7L448.1 284.3L447.6 283.7L445.4 287.0L446.9 287.9L444.9 291.1L444.1 290.6L444.6 291.4L439.6 298.9L436.4 300.9L435.1 300.9L431.4 295.1L430.8 292.3L429.9 292.2L427.3 294.4L433.0 300.4L431.2 301.0Z"/>
+          <path class="map-route" pathLength="1" d="M236.2 412.0C266.2 442.0 378.6 524.2 408.6 504.2C438.6 524.2 680.2 557.2 720.2 539.2"/>
+          <g class="map-node" transform="translate(236.2 412.0)"><circle class="map-node-ping" r="7"/><circle r="6"/></g>
+          <g class="map-node map-node-mid" transform="translate(408.6 504.2)"><circle class="map-node-ping" r="7"/><circle r="6"/></g>
+          <g class="map-node" transform="translate(720.2 539.2)"><circle class="map-node-ping" r="7"/><circle r="6"/></g>
+          <text class="map-label" x="520.6" y="669.7">SINT MAARTEN</text>
+          <text class="map-label map-label-dim" x="641.6" y="147.9">SAINT-MARTIN · FR</text>
+          <text class="map-label map-label-dim map-label-xs" x="336.1" y="386.5">SIMPSON BAY LAGOON</text>
+          </svg>
+          <ul class="map-legend">
+            <li><span class="map-key map-key-a" aria-hidden="true"></span>Pickup</li>
+            <li><span class="map-key map-key-b" aria-hidden="true"></span>Handoff</li>
+            <li><span class="map-key map-key-c" aria-hidden="true"></span>Return</li>
+            <li class="map-credit">Outline: GADM 4.1 · illustrative</li>
+          </ul>
+          <div class="map-readout" aria-hidden="true">
+            <span class="readout-bar"><i></i></span>
+            <span class="readout-bar"><i></i></span>
+            <span class="readout-bar"><i></i></span>
           </div>
         </div>
       </section>
 
-      <section class="planning-section section-wrap" id="planning" aria-labelledby="planning-title">
-        <svg class="bg-decor decor-arcs" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="200" cy="200" r="70"/>
-          <circle cx="200" cy="200" r="120" stroke-dasharray="4 10"/>
-          <circle cx="200" cy="200" r="170"/>
-          <circle cx="200" cy="200" r="220" stroke-dasharray="4 10"/>
-        </svg>
-        <div class="section-heading" data-fx-reveal>
-          <p class="section-index">02 <span>—</span> BEFORE BOOKINGS</p>
-          <h2 id="planning-title">The details come first.</h2>
-          <p class="section-lede">A useful service starts with clear, confirmed information—not guesses.</p>
-        </div>
-        <div class="planning-list">
-          <article class="planning-item" data-fx-reveal>
-            <span class="item-number">01</span>
-            <div><h3>Equipment</h3><p>Models, features and availability are still being determined.</p></div>
-            <span class="item-state">To be confirmed</span>
-          </article>
-          <article class="planning-item" data-fx-reveal style="--fx-i:1">
-            <span class="item-number">02</span>
-            <div><h3>Service area</h3><p>Locations and handoff arrangements have not been announced.</p></div>
-            <span class="item-state">To be confirmed</span>
-          </article>
-          <article class="planning-item" data-fx-reveal style="--fx-i:2">
-            <span class="item-number">03</span>
-            <div><h3>Rates &amp; booking</h3><p>Pricing, terms and booking availability are not yet published.</p></div>
-            <span class="item-state">To be confirmed</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="status-section" id="status" aria-labelledby="status-title">
-        <svg class="bg-decor decor-scooter" viewBox="0 0 264 156" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="60" cy="116" r="22"/>
-          <circle cx="60" cy="116" r="8"/>
-          <circle cx="88" cy="118" r="18"/>
-          <circle cx="212" cy="116" r="22"/>
-          <circle cx="212" cy="116" r="8"/>
-          <circle cx="236" cy="118" r="18"/>
-          <path d="M36 96a25 25 0 0 1 48-4h70"/>
-          <path d="M154 92l42-50"/>
-          <path d="M196 42h32"/>
-          <path d="M212 116l-16-74"/>
-          <circle cx="222" cy="56" r="6"/>
-          <path d="M96 92V64"/>
-          <rect x="76" y="50" width="44" height="14" rx="7"/>
-          <path d="M78 50V32"/>
-          <rect x="26" y="56" width="32" height="26" rx="4"/>
-          <path d="M44 56V18"/>
-          <path d="M44 18l20 7-20 7z" fill="currentColor" stroke="none"/>
-        </svg>
-        <div class="section-wrap status-inner">
-          <div class="status-kicker" data-fx-reveal><span class="status-dot status-dot-light" aria-hidden="true"></span>Current status</div>
-          <div class="status-copy" data-fx-reveal style="--fx-i:1">
-            <h2 id="status-title">Still in the planning stage.</h2>
-            <p>P&amp;K Mobility is not accepting reservations or payments. Service locations, operating details and a start date will be shared only when confirmed.</p>
+      <!-- 03 STATUS -->
+      <section class="scene scene-status" id="status" aria-labelledby="status-title">
+        <div class="status-grid">
+          <div class="status-copy">
+            <p class="scene-index" data-fx-reveal><span>03</span>Status</p>
+            <h2 id="status-title" data-fx-reveal style="--i:1">Still in the<br>planning stage.</h2>
+            <p class="scene-lede" data-fx-reveal style="--i:2">P&amp;K Mobility is not accepting reservations or payments. Service locations, operating details and a start date will be shared only when confirmed.</p>
+            <ul class="timeline">
+              <li class="timeline-item" data-fx-reveal style="--i:3">
+                <span class="timeline-dot timeline-dot-now" aria-hidden="true"></span>
+                <span class="timeline-when">Now</span>
+                <span class="timeline-what">Concept &amp; research</span>
+                <span class="timeline-flag timeline-flag-now">In progress</span>
+              </li>
+              <li class="timeline-item" data-fx-reveal style="--i:4">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <span class="timeline-when">Next</span>
+                <span class="timeline-what">Equipment &amp; site validation</span>
+                <span class="timeline-flag">Not started</span>
+              </li>
+              <li class="timeline-item" data-fx-reveal style="--i:5">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <span class="timeline-when">Later</span>
+                <span class="timeline-what">Launch</span>
+                <span class="timeline-flag">No date announced</span>
+              </li>
+            </ul>
           </div>
-          <span class="status-stamp" aria-hidden="true" data-fx-reveal style="--fx-i:2">NOT<br>BOOKING<br>YET</span>
+          <div class="status-stamp-wrap" aria-hidden="true" data-fx-reveal style="--i:2">
+            <span class="status-stamp">NOT<br>BOOKING<br>YET</span>
+            <span class="status-stamp-ring"></span>
+          </div>
         </div>
       </section>
 
-      <section class="faq-section section-wrap" id="questions" aria-labelledby="faq-title">
-        <div class="faq-heading" data-fx-reveal>
-          <p class="section-index">03 <span>—</span> GOOD TO KNOW</p>
-          <h2 id="faq-title">A few questions, answered.</h2>
+      <!-- 04 FAQ -->
+      <section class="scene" id="questions" aria-labelledby="faq-title">
+        <div class="scene-head">
+          <p class="scene-index" data-fx-reveal><span>04</span>Good to know</p>
+          <h2 id="faq-title" data-fx-reveal style="--i:1">A few questions,<br>answered.</h2>
         </div>
-        <div class="faq-list">
-          <article class="faq-item" data-fx-reveal>
-            <h3>Can I book a scooter now?</h3>
-            <p>No. P&amp;K Mobility is not accepting reservations or payments.</p>
-          </article>
-          <article class="faq-item" data-fx-reveal style="--fx-i:1">
-            <h3>Where will the service operate?</h3>
-            <p>The service area and handoff locations have not been confirmed.</p>
-          </article>
-          <article class="faq-item" data-fx-reveal style="--fx-i:2">
-            <h3>What will the rental cost?</h3>
-            <p>Rates and rental terms have not been announced.</p>
-          </article>
-          <article class="faq-item" data-fx-reveal style="--fx-i:3">
-            <h3>When will P&amp;K Mobility launch?</h3>
-            <p>No launch date has been announced.</p>
-          </article>
+        <div class="faq" data-fx-reveal>
+          <details class="faq-item">
+            <summary><span class="faq-q">Can I book a scooter now?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>No. P&amp;K Mobility is not accepting reservations or payments.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Where will the service operate?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>The service area and handoff locations have not been confirmed.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">What will the rental cost?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Rates and rental terms have not been announced.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">When will P&amp;K Mobility launch?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>No launch date has been announced.</p></div>
+          </details>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="section-wrap footer-inner">
-        <a class="wordmark footer-wordmark" href="#top" aria-label="P and K Mobility, back to top">
-          <span class="wordmark-initials">P<span class="amp">&amp;</span>K</span>
-          <span class="wordmark-name">Mobility</span>
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#top" aria-label="P and K Mobility, back to top">
+          <span class="brand-mark">P<span class="brand-amp">&amp;</span>K</span>
+          <span class="brand-meta"><span class="brand-name">Mobility</span><span class="brand-sub">Sint Maarten</span></span>
         </a>
-        <p>Sint Maarten <span aria-hidden="true">·</span> Service details to follow</p>
-        <button type="button" class="motion-toggle motion-toggle-footer" data-motion-toggle aria-pressed="true" aria-label="Background motion" title="Pause background motion">
-          <span class="motion-toggle-icon" aria-hidden="true">⏸</span><span class="motion-toggle-label">Motion</span>
-        </button>
-        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <p class="footer-line">Service details to follow. No cookies, no analytics, no tracking.</p>
+        <div class="footer-actions">
+          <button type="button" class="motion-toggle motion-toggle-footer" data-motion-toggle aria-pressed="true" aria-label="Background motion">
+            <span class="motion-toggle-icon" aria-hidden="true">⏸</span>
+            <span class="motion-toggle-label">Motion</span>
+          </button>
+          <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>P&amp;K Mobility — concept site</span>
+        <span class="footer-status"><span class="chip-dot" aria-hidden="true"></span>Pre-launch</span>
       </div>
     </footer>
   </body>
